@@ -1,0 +1,359 @@
+{
+  "name": "ai logs error",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "error-log",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        -192
+      ],
+      "id": "ab7e452b-c87c-4911-8bfd-14de881aaaf0",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3d575b7a-7143-427b-9474-18fd27f2e6ae",
+              "leftValue": "={{$json.body.log_level}}",
+              "rightValue": "ERROR",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        -192
+      ],
+      "id": "7281b8b2-400f-4bfb-8af1-5b94923e112f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a senior backend engineer.\n\nAnalyze this backend error log.\n\nService:\n{{$json.body.service}}\n\nError:\n{{$json.body.message}}\n\nReturn:\n\n1. Root Cause\n2. Severity (Low/Medium/High)\n3. Suggested Fix\n4. Recommended Next Action\n\nBe concise and technical.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        256,
+        -208
+      ],
+      "id": "7b463b40-4ad3-47fe-8fe0-28c44079ecb8",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.6-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        256,
+        0
+      ],
+      "id": "35b7142c-c996-4b52-8f58-d4c9e100aa85",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "value": "Chetanbhagat21",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "AI-driven-log-automation",
+          "mode": "list",
+          "cachedResultName": "AI-driven-log-automation",
+          "cachedResultUrl": "https://github.com/Chetanbhagat21/AI-driven-log-automation"
+        },
+        "title": "=AI Error - {{$json.body.service}}",
+        "body": "=Service: {{$json.body.service}}\n\nError: {{$json.body.message}}\n\nAI Analysis:\n\n{{$json.output}}",
+        "labels": [],
+        "assignees": []
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        496,
+        128
+      ],
+      "id": "6f880148-cace-4436-a98d-bdbb953f0399",
+      "name": "Create an issue"
+    },
+    {
+      "parameters": {
+        "fromEmail": "your-email@example.com",
+        "toEmail": "your-email@example.com",
+        "subject": "=🚨 AI Error Detected",
+        "html": "=<h1>🚨 AI Error Detected</h1>\n\n<h2>🤖 AI Generated Fix</h2>\n\n<pre>\n{{ $('AI Agent1').item.json.output }}\n</pre>\n\n<hr>\n\n<h2>🔀 Pull Request Created</h2>\n\n<a href=\"{{ $('HTTP Request').item.json.html_url }}\">\nView Pull Request\n</a>\n\n<br><br>\n\n<i>This email was sent automatically by n8n</i>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1328,
+        0
+      ],
+      "id": "796c05ea-4766-465b-b3b2-106bfbc8785b",
+      "name": "Send an Email"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a senior Node.js backend engineer.\n\nA GitHub issue was created for a backend error.\n\nIssue Title:\n{{$json.title}}\n\nIssue Description:\n{{$json.body}}\n\nGenerate:\n\n1. Root Cause\n2. Fixed Code\n3. Explanation\n4. Pull Request Description\n\nReturn in markdown format.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        784,
+        -208
+      ],
+      "id": "cb051ea4-4fd7-4853-a280-6f1220072deb",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.6-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        784,
+        0
+      ],
+      "id": "40586e37-43db-4081-be9d-d682ea520e45",
+      "name": "Google Gemini Chat Model1"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "owner": {
+          "__rl": true,
+          "value": "Chetanbhagat21",
+          "mode": "list",
+          "cachedResultName": "Chetanbhagat21",
+          "cachedResultUrl": "https://github.com/Chetanbhagat21"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "AI-driven-log-automation",
+          "mode": "list",
+          "cachedResultName": "AI-driven-log-automation",
+          "cachedResultUrl": "https://github.com/Chetanbhagat21/AI-driven-log-automation"
+        },
+        "filePath": "=fixes/fix-{{$now.toFormat('yyyy-MM-dd-HH-mm-ss')}}.md",
+        "fileContent": "=={{$json.output}}",
+        "commitMessage": "AI generated fix report",
+        "additionalParameters": {
+          "branch": {
+            "branch": "=ai-fix-branch"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        1136,
+        -208
+      ],
+      "id": "3587f031-3693-4069-a932-95d53c08fed2",
+      "name": "Create a file"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.github.com/repos/Chetanbhagat21/AI-driven-log-automation/pulls",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"title\": \"AI Generated Fix\",\n  \"head\": \"ai-fix-branch\",\n  \"base\": \"main\",\n  \"body\": \"This PR was generated automatically by n8n.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1392,
+        -208
+      ],
+      "id": "240c6a8b-1afd-439b-8a8a-8e13c0a74b8d",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2822bd94-4de3-4aa7-8994-0153afae3fcf",
+              "name": "branchName",
+              "value": "=ai-fix-{{$now.toFormat('yyyyMMddHHmmss')}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        608,
+        -208
+      ],
+      "id": "555896f1-3e4f-43fa-aa8e-72de07e471d1",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Create an issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an issue": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Create a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a file": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
