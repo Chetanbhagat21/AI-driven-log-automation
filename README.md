@@ -26,6 +26,24 @@ flowchart TD
     L --> M[Send email notification]
 ```
 
+## Screenshots
+
+The following screenshots document the workflow design, a successful execution, the execution history, and the GitHub/email artifacts.
+
+| Workflow overview | Successful execution |
+|---|---|
+| ![n8n workflow overview](screenshots/01-workflow-overview.jpg) | ![Successful n8n execution](screenshots/02-successful-execution.jpg) |
+
+| Execution history | Error notification email |
+|---|---|
+| ![n8n execution history](screenshots/03-execution-history.jpg) | ![AI error notification email](screenshots/04-error-notification-email.jpg) |
+
+| GitHub issues list | AI-generated issue report |
+|---|---|
+| ![GitHub issues list](screenshots/05-github-issues-list.jpg) | ![AI-generated issue report](screenshots/06-ai-generated-issue-report.jpg) |
+
+> **Screenshot context:** These are demonstration screenshots from test executions. The email example explicitly notes that the issue title and description were blank and that the AI response was modeled around an assumed Node.js database connection-pool issue. Treat that analysis and code as illustrative output, not as a diagnosis of a real production incident.
+
 ## Features
 
 - **Webhook ingestion:** Accepts application error data through an n8n webhook using HTTP POST.
@@ -49,6 +67,7 @@ flowchart TD
 ```text
 .
 ├── fixes/                         # AI-generated fix reports created by workflow runs
+├── screenshots/                   # Workflow, execution, and output screenshots
 ├── workflows/
 │   └── ai-log-automation.json     # Sanitized n8n workflow export
 └── README.md
@@ -115,7 +134,6 @@ curl -X POST "https://YOUR_N8N_HOST/webhook/error-log" \
 - Add validation and a response for non-error log events.
 - Add retries, failure handling, and structured execution logging.
 - Add tests or approval gates before opening or merging pull requests.
-- Add screenshots of the n8n workflow and a sample execution with sensitive data removed.
 
 ## License
 
